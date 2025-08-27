@@ -91,3 +91,44 @@ Choose an API that you enjoy using - and build an MCP server for it!
 Build a simple LangGraph application that interacts with your MCP Server.
 
 You can find details [here](https://github.com/langchain-ai/langchain-mcp-adapters)!
+
+### How to run Activity #2 (LangGraph app)
+
+1) Install dependencies
+```bash
+uv sync
+```
+
+2) Set API keys (required for LLM and web search)
+```bash
+echo 'OPENAI_API_KEY=sk-...' >> .env
+echo 'TAVILY_API_KEY=tvly-...' >> .env
+```
+
+3) (Optional) Sanity check the MCP server alone
+```bash
+uv run test_server.py
+```
+You should see available tools and a sample dice roll.
+
+4) Run the LangGraph app (auto-starts the MCP server via stdio)
+```bash
+uv run langgraph_app.py
+```
+
+5) Try sample prompts in the REPL
+```text
+Use the roll_dice tool with notation 3d8k2, roll twice, and show each roll and total.
+```
+```text
+Use the web_search tool to find the latest on the Model Context Protocol and summarize in 3 bullets with links.
+```
+
+Optional: show raw agent output for debugging
+```bash
+SHOW_RAW=true uv run langgraph_app.py
+```
+
+Troubleshooting
+- If LLM calls fail, ensure `OPENAI_API_KEY` is set.
+- If `web_search` fails, ensure `TAVILY_API_KEY` is set.
